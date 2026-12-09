@@ -55,6 +55,8 @@
                      (Play presses show up as "cutman-play").
         The "player" part = the Play button + the Loop button + the seek bar
         (time so far | a line you can drag | total length) + the volume bar (0 to 100).
+        Pressing Loop shows two loop brackets [ ] on the seek line:
+        drag them to pick a part, and only that part repeats.
         The "downloads" part = the two stacked MP3 and MIDI boxes on the right.
         Each box has its own data-goatcounter-click name (like "cutman-mp3"),
         so your stats count MP3 and MIDI downloads separately.
@@ -80,7 +82,12 @@
             <button type="button" class="loop-button" aria-pressed="false" title="Repeat this song">&#8635; Loop</button>
             <div class="seek-bar">
               <span class="time-current">0:00</span>
-              <input type="range" class="seek" min="0" max="0" step="0.1" value="0" aria-label="Song position">
+              <!-- The seek line + the two loop brackets [ ] that sit on it -->
+              <div class="seek-track">
+                <input type="range" class="seek" min="0" max="0" step="0.1" value="0" aria-label="Song position">
+                <span class="bracket loop-start"></span>
+                <span class="bracket loop-end"></span>
+              </div>
               <span class="time-total">0:00</span>
             </div>
             <!-- Volume: drag the line from 0 (silent) to 100 (full).
@@ -98,6 +105,43 @@
              data-goatcounter-click="cutman-mp3" data-goatcounter-title="Cut Man Theme - MP3 download">MP3</a>
           <a class="download-box" href="midi/Megaman_Cutman_Theme.mid" download
              data-goatcounter-click="cutman-midi" data-goatcounter-title="Cut Man Theme - MIDI download">MIDI</a>
+        </div>
+      </article>
+
+      <!-- ---------- Arrangement 2 ---------- -->
+      <article class="arrangement" data-mp3="music/Dragon_Ball_Z_Budokai_-_Planet_Namek_Theme.mp3" data-track="namek">
+        <img class="cover" src="images/dbz-budokai.png" alt="Dragon Ball Z Budokai cover">
+        <div class="info">
+          <h3 class="track-title">Planet Namek Theme</h3>
+          <p class="details"><b>Dragon Ball Z Budokai</b> &bull; 12/9/2026</p>
+          <!-- DESCRIPTION OFF START (to bring it back, delete this line and the "OFF END" line)
+          <p class="description">A short sentence about this arrangement.</p>
+          DESCRIPTION OFF END -->
+          <div class="player">
+            <button type="button" class="play-button">&#9658; Play</button>
+            <button type="button" class="loop-button" aria-pressed="false" title="Repeat this song">&#8635; Loop</button>
+            <div class="seek-bar">
+              <span class="time-current">0:00</span>
+              <!-- The seek line + the two loop brackets [ ] that sit on it -->
+              <div class="seek-track">
+                <input type="range" class="seek" min="0" max="0" step="0.1" value="0" aria-label="Song position">
+                <span class="bracket loop-start"></span>
+                <span class="bracket loop-end"></span>
+              </div>
+              <span class="time-total">0:00</span>
+            </div>
+            <div class="volume-bar">
+              <span class="volume-label">Vol</span>
+              <input type="range" class="volume" min="0" max="100" step="1" value="100" aria-label="Volume">
+              <span class="volume-number">100</span>
+            </div>
+          </div>
+        </div>
+        <div class="downloads">
+          <a class="download-box" href="music/Dragon_Ball_Z_Budokai_-_Planet_Namek_Theme.mp3" download
+             data-goatcounter-click="namek-mp3" data-goatcounter-title="Planet Namek Theme - MP3 download">MP3</a>
+          <a class="download-box" href="midi/Dragon_Ball_Z_Budokai_Planet_Namek_Theme.mid" download
+             data-goatcounter-click="namek-midi" data-goatcounter-title="Planet Namek Theme - MIDI download">MIDI</a>
         </div>
       </article>
 
